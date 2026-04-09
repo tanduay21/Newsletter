@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조선산업 동향과 비즈니스 기회 | 제1호</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 780px;
+      margin: 32px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    /* ─── 헤더 ─── */
+    .header {
+      background: linear-gradient(135deg, #002060 0%, #0052a3 60%, #0070cc 100%);
+      color: white;
+      padding: 40px 44px 32px;
+    }
+    .header-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .header-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.80);
+      border-top: 1px solid rgba(255,255,255,0.20);
+      padding-top: 14px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .header-meta span::before { content: '📅 '; }
+    .header-meta span:nth-child(2)::before { content: '📰 '; }
+
+    /* ─── TOC 바 ─── */
+    .toc-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 44px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toc-tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .toc-tag.blue   { background: #dbeafe; color: #1e40af; }
+    .toc-tag.teal   { background: #ccfbf1; color: #0f766e; }
+    .toc-tag.purple { background: #ede9fe; color: #5b21b6; }
+    .toc-tag.green  { background: #dcfce7; color: #15803d; }
+
+    /* ─── Executive Summary ─── */
+    .exec-summary {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      margin: 32px 44px;
+      padding: 22px 26px;
+      border-radius: 0 8px 8px 0;
+    }
+    .exec-summary h2 {
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .exec-summary p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #1e3a5f;
+    }
+
+    /* ─── 섹션 공통 ─── */
+    .section { padding: 4px 44px 36px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .section-header .icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #002060;
+    }
+    .section-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-left: auto;
+    }
+
+    /* ─── 뉴스 카드 ─── */
+    .news-item {
+      border: 1px solid #e8edf2;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.2s;
+    }
+    .news-item:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .news-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .news-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .news-body {
+      font-size: 13.5px;
+      line-height: 1.80;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .news-body strong { color: #1e3a5f; }
+    .news-insight {
+      font-size: 13px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+    .news-source {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .news-source a { color: #3b82f6; text-decoration: none; }
+    .news-source a:hover { text-decoration: underline; }
+
+    /* ─── 다쏘시스템 기회 카드 ─── */
+    .opportunity-item {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 0 10px 10px 0;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .opportunity-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .opp-row {
+      font-size: 13.5px;
+      line-height: 1.80;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+    .opp-label {
+      font-weight: 700;
+      color: #15803d;
+      margin-right: 4px;
+    }
+    .solution-tags { margin: 10px 0 8px; }
+    .solution-tag {
+      display: inline-block;
+      background: #002060;
+      color: #fff;
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin: 2px 3px 2px 0;
+      letter-spacing: 0.3px;
+    }
+
+    /* ─── 다음 주 일정 ─── */
+    .outlook-box {
+      background: #fafafa;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 0 44px 36px;
+    }
+    .outlook-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .outlook-item {
+      font-size: 13.5px;
+      color: #475569;
+      padding: 5px 0;
+      border-bottom: 1px solid #e9ecef;
+      line-height: 1.65;
+    }
+    .outlook-item:last-child { border-bottom: none; }
+    .outlook-date {
+      font-weight: 700;
+      color: #0052a3;
+      margin-right: 8px;
+    }
+
+    /* ─── 섹션 구분선 ─── */
+    .section-divider {
+      height: 6px;
+      background: linear-gradient(90deg, #002060, #0070cc, #e2e8f0);
+      margin: 0 44px 32px;
+      border-radius: 3px;
+      opacity: 0.15;
+    }
+
+    /* ─── 푸터 ─── */
+    .footer {
+      background: #f8fafc;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 22px 44px;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.8;
+    }
+    .footer a { color: #3b82f6; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ─── 헤더 ─── -->
+  <div class="header">
+    <div class="header-label">Weekly Industry Brief</div>
+    <h1>조선산업 동향과<br>비즈니스 기회</h1>
+    <div class="header-meta">
+      <span>2026년 4월 9일 (목)</span>
+      <span>제1호</span>
+    </div>
+  </div>
+
+  <!-- ─── TOC ─── -->
+  <div class="toc-bar">
+    <a class="toc-tag blue" href="#sec1">🚢 한화오션 주요 뉴스</a>
+    <a class="toc-tag teal" href="#sec2">⚓ 조선업계 전반 동향</a>
+    <a class="toc-tag purple" href="#sec3">🤖 AX/DX 혁신</a>
+    <a class="toc-tag green" href="#sec4">🎯 다쏘시스템 비즈니스 기회</a>
+  </div>
+
+  <!-- ─── Executive Summary ─── -->
+  <div class="exec-summary">
+    <h2>📋 Executive Summary</h2>
+    <p>
+      이번 주 한화오션은 <strong>캐나다 CPSP(60조 원 잠수함 사업)</strong>에서 독일 TKMS의 경제협력 패키지가 흔들리며 수주 판세가 한국 컨소시엄 쪽으로 기울고 있다는 분석이 나왔다. 상선 부문에서는 <strong>LNG운반선 2척·VLCC 3척 등 총 1.3조 원 규모</strong>의 신규 수주를 연달아 확정했다. 조선업계 전반으로는 미국 연방대법원의 상호관세 위법 판결 이후에도 트럼프 행정부가 추가 관세를 예고하며 불확실성이 지속되고 있다. AX/DX 측면에서는 거제시 <strong>M.AX 얼라이언스</strong>가 출범하고, 삼성중공업·HD현대 등이 AI 조선소 구축을 가속화하고 있다. 다쏘시스템 관점에서는 K-조선의 차세대 설계·생산 통합 플랫폼 수요, 방산 특수선 설계 역량 강화, 디지털트윈 기반 스마트야드 수요 확대가 주요 비즈니스 기회로 주목된다.
+    </p>
+  </div>
+
+  <!-- ══════════════ SECTION 1 ══════════════ -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <span class="icon">🚢</span>
+      <span class="section-title">한화오션 주요 뉴스</span>
+      <span class="section-num">SECTION 01</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">1 — 1</div>
+      <div class="news-title">캐나다 CPSP 수주전 판세 전환 — 독일 패키지 균열, '팀 코리아' 승기 포착</div>
+      <div class="news-body">
+        최대 <strong>60조 원(잠수함 12척 건조+30년 MRO)</strong> 규모의 캐나다 초계잠수함사업(CPSP)에서 독일 TKMS의 핵심 경제협력 카드였던 폭스바겐의 캐나다 배터리 공장 투자 연계설이 폭스바겐 CEO에 의해 공식 부인되었다. 반면 한화오션·HD현대중공업 컨소시엄은 리튬이온 배터리 기술, 온타리오주 LG엔솔 공장, 캐나다 현지 LNG 개발 MOU 등 '실현 가능한 산업 협력' 모델을 앞세우며 경쟁 우위를 다지고 있다. 최종 제안서는 4월 중 제출될 예정이다.
+      </div>
+      <div class="news-insight">💡 의의: 단일 방산 수출계약 사상 최대 규모. 수주 확정 시 2026~2043년 장기 실적 가시성이 획기적으로 높아지며, 한화오션의 글로벌 방산 플레이어 위상이 공고해진다.</div>
+      <div class="news-source">출처: <a href="https://dealsite.co.kr/articles/159605" target="_blank">딜사이트</a> · 2026.04.02</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">1 — 2</div>
+      <div class="news-title">LNG운반선 2척·VLCC 3척 연속 수주 — 총 1조 3,450억 원</div>
+      <div class="news-body">
+        한화오션은 아프리카 지역 선주로부터 <strong>LNG운반선 2척(약 7,383억 원)</strong>을, 중동 지역 선주로부터 <strong>VLCC 3척(5,722억 원)</strong>을 잇따라 수주했다. LNG운반선은 2025년 건조한 200번째 LNG운반선에 이어 고마진 물량 확대를 이어가는 것이며, VLCC는 2022~2024년 체결된 고선가 계약이 올해부터 매출에 본격 반영되는 사이클과 맞물린다.
+      </div>
+      <div class="news-insight">💡 의의: 고선가 LNG·탱커 물량이 2026년 이후 영업이익률 상승을 견인하는 핵심 동력으로, 조선 슈퍼사이클 수혜가 실적 숫자로 가시화되고 있다.</div>
+      <div class="news-source">출처: <a href="https://www.news1.kr/industry/general-industry/6113171" target="_blank">뉴스1</a> · 2026.03.~04.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">1 — 3</div>
+      <div class="news-title">한화오션, 캐나다 국방 전문가 영입 — Hanwha Defence Canada 본격 가동</div>
+      <div class="news-body">
+        한화오션은 캐나다 해군 출신·록히드마틴 캐나다 근무 경력의 글렌 코플랜드(Glenn Copeland)를 현지 지사장으로 영입했다. 오타와를 거점으로 한 Hanwha Defence Canada가 CPSP 사업 수주 활동의 핵심 허브가 된다. 코플랜드 지사장은 할리팩스 초계함 현대화 사업의 전투관리시스템(CMS-330) 개발·수출까지 담당한 실전 경험을 보유한다.
+      </div>
+      <div class="news-insight">💡 의의: 현지 네트워크·ITB(산업·기술혜택) 협상력 강화로 수주 경쟁에서 독일을 압박하는 핵심 포석.</div>
+      <div class="news-source">출처: <a href="https://www.ajunews.com/view/20260121090052265" target="_blank">아주경제</a> · 2026.01.21</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">1 — 4</div>
+      <div class="news-title">2025년 연간 실적 역대 최고 — 영업이익 1조 1,091억 원(+366% YoY)</div>
+      <div class="news-body">
+        한화오션의 2025년 연결 기준 매출은 <strong>12조 6,884억 원(+18% YoY)</strong>, 영업이익은 <strong>1조 1,091억 원(+366% YoY)</strong>으로 7년 만에 최대 실적을 기록했다. 특수선 수주 확대와 LNG운반선 고마진 물량 반영이 복합적으로 작용했다. 부채비율 개선과 현금 보유 확대로 대형 수주전에 필요한 재무 체력도 강화됐다.
+      </div>
+      <div class="news-insight">💡 의의: 한화그룹 인수(2023) 후 재무 정상화와 사업 확장이 동시에 달성된 최초 사례. 방산·LNG 이중 성장 엔진이 본격 작동 단계에 진입했음을 확인.</div>
+      <div class="news-source">출처: 증권사 분석 종합 · 2026.03.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 2 ══════════════ -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <span class="icon">⚓</span>
+      <span class="section-title">조선업계 전반 동향</span>
+      <span class="section-num">SECTION 02</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">2 — 1</div>
+      <div class="news-title">미 대법원 상호관세 위법 판결 이후 '정책 불확실성'은 오히려 확대</div>
+      <div class="news-body">
+        미국 연방대법원이 2026년 2월 트럼프의 상호관세를 위법 판결로 무효화했으나, 트럼프 대통령은 즉각 <strong>글로벌 관세 10%~15% 인상</strong>과 무역법 301조 기반 산업별 핀셋 조사를 추진했다. 선박(조선) 업종도 조사 대상에 명시돼 있다. 조선업계는 "지난 협상 결과를 토대로 수립한 미국 투자 계획의 수정이 불가피할 수 있다"고 우려한다.
+      </div>
+      <div class="news-insight">💡 의의: MASGA(미 조선업 부활) 협력 기대와 관세 불확실성이 공존하는 상황. 한국 조선사들의 미국 투자 로드맵 재정비가 단기 이슈로 부상 중.</div>
+      <div class="news-source">출처: <a href="https://www.ebn.co.kr/news/articleView.html?idxno=1700379" target="_blank">EBN뉴스</a> · 2026.02.21 / USTR 301조 조사 개시 2026.03.11</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">2 — 2</div>
+      <div class="news-title">트럼프 "한국 기업, 미국 조선 부활에 1,500억 달러 투자 중" — MASGA 본격화</div>
+      <div class="news-body">
+        트럼프 대통령은 WSJ 기고문에서 한국 기업들이 미국 조선산업 재건을 위해 <strong>1,500억 달러</strong>를 투자하고 있다고 언급했다. 미국 해양행동계획(AMAP)에 MASGA가 공식 명시되면서 한화오션(필리조선소 협력)·HD현대 등의 미국 내 건조 생산능력 증설 및 미 해군 함정 수주 기대감이 커지고 있다. 미국 함정 해외 발주 허용 법안 개정도 초기 단계에 논의 중이다.
+      </div>
+      <div class="news-insight">💡 의의: 한국 조선사들이 미국 군함 시장에 처음으로 진입하는 역사적 기회. 법안 통과 시 한화오션이 최우선 수혜 구조.</div>
+      <div class="news-source">출처: WSJ / VOA Korea · 2026.01.~02.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">2 — 3</div>
+      <div class="news-title">캐나다 CPSP 분할 발주 시나리오 거론 — 업계 "총 수명주기 비용 비효율" 반론</div>
+      <div class="news-body">
+        캐나다 유력지 글로브앤드메일이 정부 소식통을 인용해 <strong>한화오션·TKMS에 각 6척씩 분할 발주</strong>하는 방안을 보도했다. 방산 업계는 "두 기종 동시 운용 시 정비 인력·부품·훈련 체계를 이중으로 구축해야 해 총 수명주기 비용이 크게 불어난다"며 회의적 시각을 견지한다. 캐나다 해군사령관도 단일 공급사 12척 발주 원칙을 재확인한 바 있다.
+      </div>
+      <div class="news-insight">💡 의의: 분할 발주 가능성이 단기 불확실성을 키웠지만, 전문가들은 최종적으로 단일 선택이 이루어질 것으로 전망. 결과 발표 전까지 주가 변동성 확대 예상.</div>
+      <div class="news-source">출처: 딜사이트, 한국경제 종합 · 2026.03.~04.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 3 ══════════════ -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <span class="icon">🤖</span>
+      <span class="section-title">조선산업 AX/DX 혁신</span>
+      <span class="section-num">SECTION 03</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">3 — 1</div>
+      <div class="news-title">거제시 'M.AX 얼라이언스' 출범 — 한화오션·삼성중공업·중소조선연구원 산관연 협력</div>
+      <div class="news-body">
+        거제시·한화오션·삼성중공업·중소조선연구원이 참여하는 <strong>M.AX(Manufacturing AI Transformation) 얼라이언스</strong>가 공식 출범했다. 단순 자동화를 넘어 AI 기반 생산공정 지능화·자율화를 목표로 하며, 협력 중소 조선사까지 혁신 모델을 확산하는 산업 생태계 플랫폼이다. 거제시는 AX 기술을 통한 지역 조선산업 경쟁력 강화와 디지털 조선 인재 양성에도 나설 계획이다.
+      </div>
+      <div class="news-insight">💡 의의: K-조선의 AX 전환이 개별 대형 조선사를 넘어 산업 생태계 전체로 확산되는 신호. 협력사 포함 디지털 전환 수요가 대폭 확대될 것으로 전망.</div>
+      <div class="news-source">출처: <a href="https://www.koreatimenews.com/news/article.html?no=1097283" target="_blank">코리아타임뉴스</a> · 2026.03.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">3 — 2</div>
+      <div class="news-title">HD현대, 'FOS(Future of Shipyard)' 프로젝트 — 차세대 설계·생산 통합 플랫폼 가속</div>
+      <div class="news-body">
+        HD한국조선해양은 SIMTOS 2026 컨퍼런스에서 <strong>FOS(Future of Shipyard) 프로젝트</strong>를 공개했다. 차세대 설계·생산 통합 플랫폼과 피지컬 AI(Physical AI)를 결합해 선박 제조 밸류체인의 가상화·지능화·자율화를 완성한다는 구상이다. 기존 노동 집약 조선소를 <strong>'지능형 자율 운영 조선소'</strong>로 전환하는 장기 로드맵을 공식화했다.
+      </div>
+      <div class="news-insight">💡 의의: 조선소 설계-생산-운영의 완전한 디지털 통합이 현실화 단계에 접어들었음. 이 플랫폼 전환을 지원하는 솔루션 수요가 급증할 전망.</div>
+      <div class="news-source">출처: <a href="http://www.ikld.kr/news/articleView.html?idxno=331971" target="_blank">국토일보 (SIMTOS 2026)</a> · 2026.04.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-num">3 — 3</div>
+      <div class="news-title">한화오션, 자율운항 플랫폼 'HS4' 상용화 박차 — AI 기반 운항 전략 자동 결정</div>
+      <div class="news-body">
+        한화오션은 독자 개발 자율운항 플랫폼 <strong>'HS4'</strong>를 대형 상선에 적용·테스트하고 있다. HS4는 항해 중 주변 상황을 실시간 분석하고 AI로 운항 전략을 스스로 결정하는 알고리즘을 탑재했으며, 디지털트윈·무인 화물 적재·하역 기술도 통합 개발 중이다. 삼성중공업은 태평양 횡단 자율운항 실증에 성공하며 SAS의 상용화 단계 진입을 선언했다.
+      </div>
+      <div class="news-insight">💡 의의: K-조선 3사 모두 자율운항·AI 조선소 경쟁에 진입. 스마트십 솔루션이 선박 납품 이후 데이터 서비스 사업으로 확장되는 비즈니스 모델 전환이 가시화.</div>
+      <div class="news-source">출처: <a href="https://www.etnews.com/20251102000026" target="_blank">전자신문</a>, 서울와이어 · 2025.11. / 2026.03.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════ SECTION 4 ══════════════ -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <span class="icon">🎯</span>
+      <span class="section-title">다쏘시스템 비즈니스 기회</span>
+      <span class="section-num">SECTION 04</span>
+    </div>
+
+    <div class="opportunity-item">
+      <div class="opportunity-title">① 차세대 설계·생산 통합 플랫폼 수요 — FOS·M.AX 프로젝트</div>
+      <div class="opp-row"><span class="opp-label">📌 배경</span>HD현대의 FOS 프로젝트와 M.AX 얼라이언스가 공식화되면서 조선소의 설계-생산 통합 디지털 플랫폼 도입이 산업 전반의 과제로 부상했다. 선박 제조 밸류체인의 가상화·지능화·자율화가 핵심 요건이다.</div>
+      <div class="opp-row"><span class="opp-label">💼 기회</span>선박 형상 설계(3D 모델링), 생산 계획 시뮬레이션, 공정 자동화, 디지털트윈 기반 조선소 운영까지 전 주기를 아우르는 통합 솔루션 수요. 대형 조선사뿐만 아니라 M.AX 얼라이언스를 통해 중소 협력 조선사까지 확산 가능성이 높다.</div>
+      <div class="solution-tags">
+        <span class="solution-tag">3DEXPERIENCE</span>
+        <span class="solution-tag">CATIA</span>
+        <span class="solution-tag">DELMIA</span>
+        <span class="solution-tag">ENOVIA</span>
+      </div>
+      <div class="news-source">근거: M.AX 얼라이언스 출범 / HD현대 FOS 프로젝트 발표 · 2026.03.~04.</div>
+    </div>
+
+    <div class="opportunity-item">
+      <div class="opportunity-title">② 방산 특수선 설계 역량 강화 — 캐나다 CPSP, 태국 호위함, 사우디 잠수함</div>
+      <div class="opp-row"><span class="opp-label">📌 배경</span>한화오션이 2026년 연중 캐나다 잠수함, 태국 수상함, 사우디 호위함 등 다수의 글로벌 방산 수주전을 동시에 진행 중이다. 특수선 생산 케파를 잠수함 4척·수상함 2척으로 확대했으며 추가 증설도 검토 중이다.</div>
+      <div class="opp-row"><span class="opp-label">💼 기회</span>함정 전투체계 통합·선형 최적화·잠수함 구조 해석(수압·강도) 시뮬레이션 등 고신뢰성 설계 분석 솔루션 수요. 방산 규격(MIL-STD) 준수 PLM 관리 및 수명주기 MRO 데이터 플랫폼 기회도 존재한다.</div>
+      <div class="solution-tags">
+        <span class="solution-tag">CATIA</span>
+        <span class="solution-tag">SIMULIA</span>
+        <span class="solution-tag">ENOVIA PLM</span>
+        <span class="solution-tag">3DEXPERIENCE</span>
+      </div>
+      <div class="news-source">근거: EBN뉴스(특수선 케파 확대) · 2026.02. / LS증권 리포트 · 2026.03.</div>
+    </div>
+
+    <div class="opportunity-item">
+      <div class="opportunity-title">③ 디지털트윈 기반 스마트야드 구축 — AI 조선소 전환 수요</div>
+      <div class="opp-row"><span class="opp-label">📌 배경</span>삼성중공업의 SAVe-AI, 한화오션의 HS4, HD현대의 FOS 프로젝트 모두 디지털트윈을 핵심 기술로 채택했다. 조선소의 생산 공정, 설비 상태, 선박 구조를 실시간 가상화하는 수요가 급증하고 있다.</div>
+      <div class="opp-row"><span class="opp-label">💼 기회</span>조선소 가상 공장(Virtual Shipyard) 구축, 선박 생산 공정 시뮬레이션, 선박 운항 데이터 기반 예지정비(Predictive Maintenance) 플랫폼. 전남도 AX 실증산단(220억 원 규모) 등 지자체 주도 디지털 전환 사업도 파이프라인에 포함될 수 있다.</div>
+      <div class="solution-tags">
+        <span class="solution-tag">DELMIA</span>
+        <span class="solution-tag">SIMULIA</span>
+        <span class="solution-tag">3DEXPERIENCE</span>
+      </div>
+      <div class="news-source">근거: 서울와이어(AI 조선소 분석) · 2025.11. / 전남도 AX 실증산단 · 2026.02.</div>
+    </div>
+
+    <div class="opportunity-item">
+      <div class="opportunity-title">④ 자율운항선박 개발 지원 — 선형 최적화 및 해양 환경 시뮬레이션</div>
+      <div class="opp-row"><span class="opp-label">📌 배경</span>K-조선 3사가 모두 자율운항 플랫폼 상용화를 추진 중이다. 자율운항 실현을 위해서는 선형(hull form) 저항 최소화, 파랑·해류에 대한 선박 거동 시뮬레이션, 추진 시스템 효율 분석이 필수다.</div>
+      <div class="opp-row"><span class="opp-label">💼 기회</span>자율운항 선박 개발 과정에서의 유체역학(CFD) 해석, 파도·바람 하중 구조 분석, 다물체 계류 시뮬레이션 등 고급 시뮬레이션 솔루션 도입 수요. 디지털 선박 인증(Digital Ship Approval) 연계 사업도 성장 가능성이 높다.</div>
+      <div class="solution-tags">
+        <span class="solution-tag">SIMULIA</span>
+        <span class="solution-tag">CATIA</span>
+        <span class="solution-tag">3DEXPERIENCE</span>
+      </div>
+      <div class="news-source">근거: 전자신문(자율운항 기술 분석) · 2025.11. / 삼성중공업 SAS 태평양 횡단 실증 · 2025.~2026.</div>
+    </div>
+  </div>
+
+  <!-- ─── 다음 주 주목 일정 ─── -->
+  <div class="outlook-box">
+    <h3>📆 다음 주 주목 일정 및 이슈</h3>
+    <div class="outlook-item"><span class="outlook-date">4월 13~17일</span>SIMTOS 2026 — 일산 킨텍스 (피지컬 AI·디지털트윈·조선 AX 컨퍼런스 포함)</div>
+    <div class="outlook-item"><span class="outlook-date">2026년 상반기</span>캐나다 CPSP 최종 사업자 선정 발표 예정 — 한화오션·TKMS 최종 결과 주목</div>
+    <div class="outlook-item"><span class="outlook-date">2026년 연중</span>태국 수상함, 사우디 호위함, 에스토니아 OPV 수주 이벤트 순차 진행 예정</div>
+    <div class="outlook-item"><span class="outlook-date">지속 모니터링</span>미국 무역법 301조 조사 결과 (7월 말 이전 발표 예정) — 조선업 포함 여부 및 제재 수준 주시</div>
+  </div>
+
+  <!-- ─── 푸터 ─── -->
+  <div class="footer">
+    본 뉴스레터는 공개된 언론 정보를 바탕으로 작성되었으며, 투자 조언이나 공식 입장을 대표하지 않습니다.<br>
+    발행: 다쏘시스템 코리아 마케팅팀 &nbsp;|&nbsp; 문의: <a href="mailto:newsletter@3ds.com">newsletter@3ds.com</a><br>
+    <strong>조선산업 동향과 비즈니스 기회</strong> &nbsp;|&nbsp; 제1호 &nbsp;|&nbsp; 2026년 4월 9일
+  </div>
+
+</div>
+</body>
+</html>
